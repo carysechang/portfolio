@@ -141,8 +141,13 @@
         {{ $currentPage.Content | safeHTML }}
         {{ if and $isHumanities (not $currentPage.IsPage) }}
         <div class="mt-4 d-flex flex-wrap gap-2">
+          {{ if $humanitiesTopic }}
+          <a href="{{ partial "site-link.html" "projects/humanities" }}" class="btn btn-primary">
+            <i class="icon-arrow-right"></i>
+            Humanities Papers
+          </a>
+          {{ else }}
           {{ range $slug, $name := $humanitiesTopics }}
-          {{ if ne $slug $humanitiesTopic }}
           <a href="{{ partial "site-link.html" (printf "projects/humanities/%s" $slug) }}" class="btn btn-primary">
             <i class="icon-arrow-right"></i>
             {{ $name }}
