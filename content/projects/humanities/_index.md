@@ -2,4 +2,4 @@
 title: Humanities Papers
 ---
 
-Papers from my humanities coursework, organized by subject. Choose a topic to see its papers.
+Papers written on humanities subjects, like continental philosophy and ethics.
