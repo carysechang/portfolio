@@ -58,9 +58,6 @@
           </a>
         </div>
         {{ end }}
-        {{ if and $isHumanities (not $pages) }}
-        <p class="text-muted">Papers coming soon.</p>
-        {{ end }}
       </div>
       <div class="col-12 col-md-7 mt-7 mt-sm-0">
         {{ if and $currentPage.IsPage (ne $currentPage.Params.category "") }}
