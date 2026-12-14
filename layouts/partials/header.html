@@ -56,9 +56,22 @@
               </a>
               <ul class="dropdown-menu">
                 {{- range .Children }}
+                {{- if .HasChildren }}
+                <li class="dropdown-submenu">
+                  <a class="dropdown-item dropdown-submenu__trigger" href="{{ .URL | relURL }}" aria-haspopup="true">{{ .Name }}<span class="dropdown-submenu__caret" aria-hidden="true"></span></a>
+                  <ul class="dropdown-menu dropdown-submenu__menu">
+                    {{- range .Children }}
+                    <li>
+                      <a class="dropdown-item" href="{{ .URL | relURL }}"{{ if in .URL "#" }} data-scroll{{ end }}>{{ .Name }}</a>
+                    </li>
+                    {{- end }}
+                  </ul>
+                </li>
+                {{- else }}
                 <li>
                   <a class="dropdown-item" href="{{ .URL | relURL }}"{{ if in .URL "#" }} data-scroll{{ end }}>{{ .Name }}</a>
                 </li>
+                {{- end }}
                 {{- end }}
               </ul>
             </li>

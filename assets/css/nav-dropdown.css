@@ -90,3 +90,46 @@
     display: block !important;
   }
 }
+
+/* Second-level menu (e.g. Projects > Humanities Papers > Ethics) */
+.header .navbar .nav-item.nav-dropdown-hover .dropdown-submenu {
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .header .navbar .nav-item.nav-dropdown-hover .dropdown-submenu__trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header .navbar .nav-item.nav-dropdown-hover .dropdown-submenu__caret::after {
+    display: inline-block;
+    content: "";
+    border-left: 0.3em solid currentColor;
+    border-top: 0.3em solid transparent;
+    border-bottom: 0.3em solid transparent;
+  }
+
+  .header .navbar .nav-item.nav-dropdown-hover .dropdown-menu .dropdown-submenu__menu {
+    top: -0.25rem;
+    left: 100%;
+  }
+
+  .header .navbar .nav-item.nav-dropdown-hover:hover .dropdown-menu .dropdown-submenu__menu {
+    display: none !important;
+  }
+
+  .header .navbar .nav-item.nav-dropdown-hover:hover .dropdown-submenu:hover > .dropdown-submenu__menu,
+  .header .navbar .nav-item.nav-dropdown-hover .dropdown-submenu:focus-within > .dropdown-submenu__menu {
+    display: block !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .header .navbar .nav-item.nav-dropdown-hover.is-open .dropdown-submenu__menu {
+    display: block !important;
+    padding-left: 1rem;
+  }
+}

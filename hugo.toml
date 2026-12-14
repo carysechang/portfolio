@@ -155,10 +155,29 @@ URL = "/projects/research/"
 weight = 1
 
 [[languages.en.menus.header]]
+name = "Humanities Papers"
+identifier = "humanities"
+parent = "projects"
+URL = "/projects/humanities/"
+weight = 2
+
+[[languages.en.menus.header]]
+name = "Continental Philosophy"
+parent = "humanities"
+URL = "/projects/humanities/continental-philosophy/"
+weight = 1
+
+[[languages.en.menus.header]]
+name = "Ethics"
+parent = "humanities"
+URL = "/projects/humanities/ethics/"
+weight = 2
+
+[[languages.en.menus.header]]
 name = "All projects"
 parent = "projects"
 URL = "/projects/"
-weight = 2
+weight = 3
 
 [[languages.en.menus.header]]
 name = "Experience"

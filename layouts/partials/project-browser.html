@@ -1,5 +1,6 @@
 {{ $currentPage := . }}
 {{ $isResearch := false }}
+{{ $humanitiesTopic := "" }}
 
 {{ if eq .Params.category "research" }}
   {{ $isResearch = true }}
@@ -7,13 +8,32 @@
   {{ $isResearch = true }}
 {{ end }}
 
+{{/* Humanities Papers: category is the topic slug (continental-philosophy, ethics) */}}
+{{ $humanitiesTopics := dict "continental-philosophy" "Continental Philosophy" "ethics" "Ethics" }}
+{{ $isHumanities := in .RelPermalink "/projects/humanities" }}
+{{ range $slug, $name := $humanitiesTopics }}
+  {{ if or (eq $currentPage.Params.category $slug) (in $currentPage.RelPermalink (printf "/projects/humanities/%s" $slug)) }}
+    {{ $humanitiesTopic = $slug }}
+    {{ $isHumanities = true }}
+  {{ end }}
+{{ end }}
+
 {{ $sectionTitle := cond $isResearch "Research" "Projects" }}
 {{ $category := cond $isResearch "research" "project" }}
 {{ $pages := where (where site.RegularPages "Section" "projects") "Params.category" $category }}
+{{ if $isHumanities }}
+  {{ if $humanitiesTopic }}
+    {{ $sectionTitle = index $humanitiesTopics $humanitiesTopic }}
+    {{ $pages = where (where site.RegularPages "Section" "projects") "Params.category" $humanitiesTopic }}
+  {{ else }}
+    {{ $sectionTitle = "Humanities Papers" }}
+    {{ $pages = where (where site.RegularPages "Section" "projects") "Params.category" "in" (slice "continental-philosophy" "ethics") }}
+  {{ end }}
+{{ end }}
 {{ $pages = sort $pages "Date" "desc" }}
 
 <section
-  id="{{ if $isResearch }}research{{ else }}projects{{ end }}"
+  id="{{ if $isResearch }}research{{ else if $isHumanities }}humanities{{ else }}projects{{ end }}"
   class="section section--border-bottom rad-animation-group flex-grow-1"
 >
   <div id="main-content" tabindex="-1">
@@ -37,6 +57,9 @@
             </div>
           </a>
         </div>
+        {{ end }}
+        {{ if and $isHumanities (not $pages) }}
+        <p class="text-muted">Papers coming soon.</p>
         {{ end }}
       </div>
       <div class="col-12 col-md-7 mt-7 mt-sm-0">
@@ -116,7 +139,18 @@
         {{ else }}
         <h1>{{ $currentPage.Title }}</h1>
         {{ $currentPage.Content | safeHTML }}
-        {{ if not $isResearch }}
+        {{ if and $isHumanities (not $currentPage.IsPage) }}
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          {{ range $slug, $name := $humanitiesTopics }}
+          {{ if ne $slug $humanitiesTopic }}
+          <a href="{{ partial "site-link.html" (printf "projects/humanities/%s" $slug) }}" class="btn btn-primary">
+            <i class="icon-arrow-right"></i>
+            {{ $name }}
+          </a>
+          {{ end }}
+          {{ end }}
+        </div>
+        {{ else if not $isResearch }}
         <div class="mt-4">
           <a href="{{ partial "site-link.html" "projects/research" }}" class="btn btn-primary">
             <i class="icon-arrow-right"></i>
